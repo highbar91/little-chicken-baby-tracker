@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Little Chicken Baby Tracker</title>
+<meta name="claude:search" content="A pregnancy size tracker that compares a growing baby to chicken foods. Drag the slider from week 1 to month 9 and see a cartoon food picture, the baby's length and weight, and a short note on development. Bold yellow and red, like a fried chicken shop. Similar to baby fruit size comparison charts.">
+<meta name="description" content="See how big a baby is at each stage of pregnancy, measured in chicken: from a fleck of pepper to a full roast.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc52e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1>Little Chicken Baby Tracker</h1><a href="#menu">Whole menu</a></header>
+
+  <section class="stage" aria-label="Baby size by week">
+    <figure>
+      <svg id="art" viewBox="0 0 400 400" role="img" aria-label=""></svg>
+      <figcaption id="zoom">Magnified, because it’s tiny</figcaption>
+    </figure>
+    <div class="words" aria-live="polite">
+      <p id="when"></p>
+      <h2 id="size"></h2>
+      <dl id="facts"></dl>
+      <p id="line"></p>
+      <p id="why"></p>
+    </div>
+  </section>
+
+  <section class="control" aria-label="Choose a stage">
+    <button id="prev" type="button" aria-label="Earlier"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="track">
+      <input id="slider" type="range" min="0" value="10" step="1" aria-label="Stage of pregnancy">
+      <div id="months" aria-hidden="true"></div>
+    </div>
+    <button id="next" type="button" aria-label="Later"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </section>
+</main>
+
+<section id="menu">
+  <h2>The whole menu</h2>
+  <p>Every stage and its chicken. Pick one to see it up close.</p>
+  <ol id="list"></ol>
+</section>
+
+<footer>
+  <div>
+    <h2>Where the sizes come from</h2>
+    <p>Weeks are counted from the first day of the last period, the way doctors do it. Length is measured from the top of the head to the bottom, because the legs are curled up. Head-to-toe length is shown from week 16.</p>
+    <p>Most lengths and weights are from the Mayo Clinic. Weeks 5 to 7 are from the NHS, and week 10 and the head-to-toe lengths are from Perinatology.com. “Est.” marks a figure those pages don’t give, which is estimated from the weeks around it.</p>
+    <p>Early foods are matched on length. Once there’s a real weight to go on, they’re matched mostly on weight. Chicken comes in all sizes, so food sizes are typical ones.</p>
+  </div>
+  <div>
+    <h2>Sources</h2>
+    <ul>
+      <li>Baby sizes: Mayo Clinic <a href="https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/prenatal-care/art-20045302">first</a>, <a href="https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20046151">second</a> and <a href="https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/fetal-development/art-20045997">third trimester</a></li>
+      <li>Early weeks: <a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/1st-trimester/week-5/">NHS week-by-week guide</a></li>
+      <li>Head-to-toe lengths: <a href="https://perinatology.com/Reference/Fetal%20development.htm">Perinatology.com</a></li>
+      <li>Chicken sizes: <a href="https://www.law.cornell.edu/cfr/text/9/381.170">US poultry classes</a>, <a href="https://www.cooksinfo.com/chicken-drumsticks">CooksInfo</a>, <a href="https://bakeitwithlove.com/how-much-does-a-chicken-breast-weigh">Bake It With Love</a>, <a href="https://www.recipetips.com/print-tips/t--154/chicken-shopping-guide.asp">RecipeTips</a></li>
+    </ul>
+    <p>This is for fun. Babies grow at their own pace, so ask your doctor or midwife about yours.</p>
+  </div>
+</footer>
+<script src="stages.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

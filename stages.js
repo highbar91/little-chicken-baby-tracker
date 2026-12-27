@@ -1,0 +1,31 @@
+// One entry per slider stop.
+// mm = length of the baby (crown to rump). g = weight. toe = head-to-heel length in cm.
+// est: true means the source gives no figure for that week, so it is estimated from the weeks around it.
+const STAGES = [
+  { week: 1, month: 1, art: 'reserved', food: 'an empty plate', line: 'There’s no baby yet. Pregnancy is counted from the first day of the last period, so weeks 1 and 2 happen before conception.', why: 'Nothing is on the menu yet, but the table is booked.' },
+  { week: 3, month: 1, art: 'salt', food: 'a grain of chicken salt', mm: 0.1, est: true, zoom: true, line: 'The egg is fertilized and starts dividing on its way to the womb.', why: 'A single cell is just barely visible, like the finest dust at the bottom of the seasoning shaker.' },
+  { week: 4, month: 1, art: 'pepper', food: 'a fleck of pepper on fried chicken', mm: 1, est: true, zoom: true, line: 'The tiny ball of cells settles into the lining of the womb.', why: 'Cracked pepper flecks are about a millimeter across.' },
+  { week: 5, month: 2, art: 'sesame', food: 'a sesame seed off a chicken sandwich', mm: 2, zoom: true, line: 'The heart and first blood vessels begin to form.', why: 'One seed from the top of the bun is 2 to 3 mm long.' },
+  { week: 6, month: 2, art: 'crumb', food: 'a crispy fried chicken crumb', mm: 6, line: 'The brain and spinal cord are forming, and arm buds appear.', why: 'It’s one of the good crunchy bits left in the bottom of the box.' },
+  { week: 7, month: 2, art: 'soup', food: 'a cube of chicken in noodle soup', mm: 10, line: 'The brain and face are growing, and leg buds appear.', why: 'Diced soup chicken is about 1 cm on each side.' },
+  { week: 8, month: 2, art: 'salad', food: 'a chunk of chicken salad', mm: 13, line: 'Fingers begin to form, and the nose and upper lip take shape.', why: 'Chicken salad is usually chopped into half-inch chunks.' },
+  { week: 9, month: 3, art: 'skewer', food: 'a bite off a chicken skewer', mm: 17, line: 'Elbows and toes appear, and the eyelids are forming.', why: 'Small skewer pieces are cut to about three quarters of an inch.' },
+  { week: 10, month: 3, art: 'popcorn', food: 'a piece of popcorn chicken', mm: 31, line: 'Elbows can bend, and fingers and toes lose their webbing.', why: 'It starts as a 1-inch piece of chicken, and the breading adds the rest.' },
+  { week: 11, month: 3, art: 'meatball', food: 'a chicken meatball', mm: 50, g: 8, line: 'Now officially a fetus, with tiny tooth buds on the way.', why: 'A big meatball is about 2 inches across.' },
+  { week: 12, month: 3, art: 'nugget', food: 'a chicken nugget', mm: 61, g: 14, line: 'Fingernails are forming, and the face has a clear profile.', why: 'A nugget is about 2 inches long and weighs about 17 g, so it’s close on length and weight.' },
+  { week: 13, month: 3, art: 'wing', food: 'a chicken wing', mm: 74, g: 25, est: true, line: 'Bones are starting to harden, especially in the skull, arms and legs.', why: 'This is one drumette, the little drumstick end of the wing, at about an ounce.' },
+  { week: 14, month: 4, art: 'tender', food: 'a chicken tender', mm: 87, g: 45, line: 'The neck is more defined, and the baby’s sex may be getting clearer.', why: 'A cooked tender weighs a bit over an ounce.' },
+  { week: 16, month: 4, art: 'drumstick', food: 'a drumstick', mm: 120, g: 110, toe: 19, line: 'The eyes can move slowly, and the arms and legs move together.', why: 'Most drumsticks weigh about 4 oz, the same as the baby this week.' },
+  { week: 18, month: 5, art: 'breast', food: 'a grilled chicken breast', mm: 140, g: 200, toe: 22, line: 'The ears stand out, and the baby may begin to hear.', why: 'A boneless breast averages about 6 oz, and plenty weigh 7.' },
+  { week: 20, month: 5, art: 'leg', food: 'a whole chicken leg', mm: 160, g: 320, toe: 26, line: 'Halfway there. You may be starting to feel kicks.', why: 'That’s the thigh and drumstick still joined together, at around 11 oz.' },
+  { week: 22, month: 5, art: 'burrito', food: 'a chicken burrito', mm: 190, g: 460, toe: 29, line: 'Eyebrows and hair are visible.', why: 'A fully loaded one weighs about a pound.' },
+  { week: 24, month: 6, art: 'hen', food: 'a Cornish hen', mm: 210, g: 630, toe: 32, line: 'Fingerprints and footprints are forming.', why: 'These small young chickens weigh 2 lb at most.' },
+  { week: 26, month: 6, art: 'bucket', food: 'a bucket of fried chicken', mm: 230, g: 820, toe: 35, line: 'Eyebrows and eyelashes have formed.', why: 'Eight mixed pieces with breading come to somewhere between 1½ and 2 lb.' },
+  { week: 28, month: 7, art: 'potpie', food: 'a family‑size chicken pot pie', mm: 250, g: 1000, toe: 38, line: 'The eyelids can partly open.', why: 'It’s about 9 inches across and weighs around 2½ lb.' },
+  { week: 30, month: 7, art: 'rotisserie', food: 'a rotisserie chicken', mm: 270, g: 1300, toe: 41, line: 'The eyes can open wide, and there may be a good head of hair.', why: 'A warehouse-club rotisserie chicken weighs about 3 lb cooked.' },
+  { week: 32, month: 8, art: 'beercan', food: 'a beer-can chicken', mm: 280, g: 1700, toe: 43, line: 'Toenails are visible, and the soft body hair starts to fall off.', why: 'The usual bird for this is a fryer of up to 4 lb.' },
+  { week: 34, month: 8, art: 'parm', food: 'a tray of chicken parm', mm: 300, g: 2100, toe: 45, line: 'Fingernails have reached the fingertips.', why: 'A family tray is about a foot long and weighs 4 to 5 lb.' },
+  { week: 36, month: 9, art: 'raw', food: 'an oven-ready roasting chicken', mm: 320, g: 2500, est: true, toe: 47, line: 'The skin is smoothing out, and most babies have turned head down.', why: 'US rules say a chicken must weigh at least 5½ lb to be sold as a roaster.' },
+  { week: 38, month: 9, art: 'capon', food: 'a big holiday capon', mm: 340, g: 2900, est: true, estLen: true, toe: 49, line: 'Toenails reach the tips of the toes, and most of the downy hair is gone.', why: 'Capons are extra-large chickens that weigh 5 to 9 lb.' },
+  { week: 40, month: 9, art: 'roast', food: 'a full roast chicken', mm: 360, g: 3400, toe: 51, line: 'It’s the due date, and dinner is served. Healthy babies come in many sizes.', why: 'This is a 7½ lb roaster with all the trimmings.' }
+];
