@@ -12,14 +12,6 @@
   const est = on => on ? ' est.' : '';
   const fact = (name, big, small) => `<div><dt>${name}</dt><dd>${big}<small>${small}</small></dd></div>`;
 
-  // Month labels sit under the first stop of each month.
-  const marks = STAGES.map((s, i) => STAGES.findIndex(t => t.month === s.month) === i ? [s.month, i] : null).filter(Boolean);
-  const drawMonths = () => {
-    const narrow = $('months').clientWidth < 420;
-    $('months').innerHTML = marks.map(([m, i]) => `<span style="left:${i / last * 100}%">${narrow || m > 1 ? m : 'Month 1'}</span>`).join('');
-  };
-  new ResizeObserver(drawMonths).observe($('months'));
-
   $('list').innerHTML = STAGES.map((s, i) => `<li><button type="button" data-i="${i}"><svg viewBox="0 0 400 400" aria-hidden="true">${ART[s.art]()}</svg><span><span class="food">${s.food[0].toUpperCase() + s.food.slice(1)}</span><span class="meta">${title(s)}${s.mm ? `, ${len(s)}` : ''}${s.g ? `, ${pounds(s)}` : ''}</span></span></button></li>`).join('');
 
   const show = i => {

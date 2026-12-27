@@ -32,7 +32,7 @@ dd small{display:block;font:500 15px/1.4 Figtree,system-ui,sans-serif}
   @keyframes pop{from{transform:scale(.86) rotate(-4deg)}}
 }
 
-.control{background:var(--red);color:#fff;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:clamp(10px,2vw,24px);align-items:start;padding:20px var(--gut) max(16px,env(safe-area-inset-bottom))}
+.control{background:var(--red);color:#fff;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:clamp(10px,2vw,24px);align-items:center;padding:20px var(--gut)}
 .control button{width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .control button:disabled{opacity:.45;cursor:default}
 .control button svg{width:26px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
@@ -43,9 +43,6 @@ input::-webkit-slider-runnable-track{height:16px;border-radius:9px;background:li
 input::-moz-range-track{height:16px;border-radius:9px;background:linear-gradient(90deg,var(--yolk) var(--p),var(--deep) var(--p))}
 input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:48px;margin-top:-16px;border:4px solid var(--ink);border-radius:50%/58% 58% 42% 42%;background:radial-gradient(circle at 36% 34%,#fff 0 22%,#ffeccb 60%)}
 input::-moz-range-thumb{width:30px;height:40px;border:4px solid var(--ink);border-radius:50%/58% 58% 42% 42%;background:radial-gradient(circle at 36% 34%,#fff 0 22%,#ffeccb 60%)}
-#months{position:relative;height:24px;margin:0 19px;font-weight:700;font-size:15px}
-#months span:first-child{transform:translateX(-19px)}
-#months span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 
 #menu{background:var(--white);padding:clamp(40px,6vw,80px) var(--gut)}
 #menu>*{max-width:1240px;margin-inline:auto}
@@ -76,6 +73,6 @@ footer :focus-visible{outline-color:#fff}
   dl{gap:8px 24px;margin-bottom:12px}
   dd{font-size:20px}
   .control{position:sticky;bottom:0;grid-template-columns:44px minmax(0,1fr) 44px;padding-block:10px}
-  .control button{width:44px;height:44px;margin-top:4px}
+  .control button{width:44px;height:44px}
   footer{grid-template-columns:minmax(0,1fr)}
 }
