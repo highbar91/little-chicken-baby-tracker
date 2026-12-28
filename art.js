@@ -74,7 +74,7 @@ const ART = (() => {
     salad: () => `<path d="M58 268L86 116Q200 84 314 116L342 268Q200 324 58 268Z" fill="#e8ae57" ${line}/><path d="M80 258L104 134Q200 108 296 134L320 258Q200 300 80 258Z" fill="#ffd891"/>${[[112, 156], [288, 156], [108, 240], [294, 240], [200, 128]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#b4702a"/>`).join('')}
       <path d="${bumpy(200, 212, 98, 62, 4, .1)}" fill="#fffbe9" ${line}/>` + solid('M136 212L152 156L210 142L262 170L264 222L216 252L160 246Z', '#fbe3c4', '#dda876', '<path d="M150 184L238 166M158 210L250 194M172 234L236 220" stroke="#eec294" stroke-width="7" stroke-linecap="round"/>') +
       `<path d="M112 232q-6-26 20-30q14 22-20 30ZM272 236q-8-24 14-34q18 20-14 34Z" fill="#8cc152" ${thin}/>`,
-    skewer: () => `<path d="M34 336L366 64" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M34 336L366 64" stroke="#e9c48a" stroke-width="9" stroke-linecap="round"/>
+    kebab: () => `<path d="M34 336L366 64" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M34 336L366 64" stroke="#e9c48a" stroke-width="9" stroke-linecap="round"/>
       <g transform="rotate(-39 200 200)">${solid('M126 146Q124 124 148 126L254 122Q278 124 276 148L280 252Q278 276 254 276L146 280Q122 278 124 254Z', '#eba24b', '#b8621c', shine(168, 150, 34, 9, -4, '#ffdba0'), '<path d="M128 190L176 130M136 262L250 126M206 274L276 190" stroke="#6d2c12" stroke-width="13" stroke-linecap="round"/>')}</g>${sprig(228, 312, -18, .8)}`,
     popcorn: () => {
       const id = 'c' + n++;
